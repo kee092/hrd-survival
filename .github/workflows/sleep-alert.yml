@@ -1,0 +1,27 @@
+name: sleep-alert
+
+on:
+  schedule:
+    - cron: '47 12 * * *'   # 한국 시간 21:47
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: ntfy 푸시 발송
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "::error::저장소 Secrets에 NTFY_TOPIC을 등록하세요."
+            exit 1
+          fi
+          curl --fail --silent --show-error --retry 3 \
+            -H "Priority: high" \
+            -H "Tags: crescent_moon" \
+            -d "22:00 생존 루트 골든타임 / 23:00 취침까지 1시간! 스쿼트 50개·어학 1세션 먼저 끝내고 메모 1줄 남기세요." \
+            "https://ntfy.sh/${NTFY_TOPIC}" > /dev/null

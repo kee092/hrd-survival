@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개척자: HRD 황무지 생존기</title>
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HRD 생존기">
+<!-- iOS 홈 화면 아이콘은 SVG를 지원하지 않아 PNG를 직접 넣었습니다 -->
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="manifest" href="./manifest.json" />
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--text:#f1f5f9;--sub:#94a3b8;--amber:#f59e0b;--green:#10b981;--red:#ef4444;--yellow:#eab308}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5;word-break:keep-all;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--amber);border-color:var(--amber);color:#111827;font-weight:700}
+button.danger{border-color:var(--red);color:#fca5a5}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.wrap{max-width:720px;margin:0 auto}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--line)}
+.badge.amber{background:var(--amber);color:#111827}.badge.green{background:var(--green);color:#052e1f}
+.badge.red{background:var(--red);color:#fff}.badge.yellow{background:var(--yellow);color:#111827}
+.bar{height:9px;background:var(--card);border-radius:99px;overflow:hidden;margin:7px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--amber));transition:width .3s}
+.small{font-size:13px;color:var(--sub)}
+#timer{font-variant-numeric:tabular-nums;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:12px 14px}
+h2{font-size:17px;margin:18px 0 8px}
+h3{font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+.quest{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:8px;padding:13px}
+.quest .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--sub);display:grid;place-items:center;font-weight:900}
+.quest.on{border-color:var(--green)}.quest.on .box{background:var(--green);border-color:var(--green);color:#052e1f}
+.quest .name{flex:1}.quest .xp{color:var(--amber);font-weight:700;font-size:13px;white-space:nowrap}
+.emergency{border:2px solid var(--amber)}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1}
+.seg button.on,.pick.on{background:var(--green);border-color:var(--green);color:#052e1f;font-weight:700}
+.switch{width:58px;min-height:34px;padding:3px;border-radius:99px;flex:none}
+.switch i{display:block;width:24px;height:24px;border-radius:50%;background:var(--sub);transition:transform .2s}
+.switch[aria-checked=true]{background:var(--amber)}.switch[aria-checked=true] i{transform:translateX(24px);background:#111827}
+.notice{border-color:var(--amber);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.level.current{border:2px solid var(--amber)}.level.locked{opacity:.65}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:#0b1220;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;border-radius:0;font-size:12px;color:var(--sub);min-height:60px;padding:6px 2px}
+nav button b{display:block;font-size:19px}
+nav button.on{color:var(--amber);font-weight:700}
+dialog{margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(92vw,420px)}
+dialog::backdrop{background:#000a}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f8fafc;color:#0f172a;border-radius:10px;padding:9px 14px;font-size:14px;z-index:9;max-width:90vw}
+#toast:empty{display:none}
+@media (min-width:768px){
+  body{padding-bottom:24px}
+  nav{position:static;max-width:720px;margin:8px auto 0;background:none;border:0;border-bottom:1px solid var(--line)}
+  nav button{min-height:46px;font-size:14px}nav button b{display:inline;font-size:15px;margin-right:6px}
+  nav button.on{border-bottom:2px solid var(--amber)}
+  #toast{bottom:24px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="row between">
+      <div class="row"><span class="badge amber" id="hLevel"></span><strong id="hTitle"></strong></div>
+      <div class="small"><span id="timerLabel"></span> <span id="timer"></span></div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="레벨 경험치"><i id="hBar"></i></div>
+    <div class="row between small"><span id="hXp"></span><span id="hNext"></span></div>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+/* ===== 1. 설정: Supabase를 쓸 때만 아래 두 값을 바꾸세요 (anon key만! service_role key 금지) ===== */
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+/* SQL 생성 스크립트는 함께 제공한 2026-12-30-supabase-setup.sql 참고 */
+
+/* ===== 2. 규칙 ===== */
+const DAILY = [
+  ['walk','매일 8,000보 걷기'],['squat','스쿼트 50개 완료'],['duo','듀오링고 1세션'],
+  ['speak','스픽 1세션'],['blog','개인블로그 글 발행'],['hrd','HRD 글 발행']
+];
+const WEEKLY = [['blog2','블로그 글 2회 작성',150],['outbound','아웃바운드 글 1회 작성',150]];
+const RAIDS = [['proposal','제안서 1개 발송',300,1,'홀수 주'],['bid','입찰서 분석 및 기획서 1개',300,0,'짝수 주']];
+const LEVELS = [
+  ['황무지 표류자',0,'시작'],
+  ['23시 수호자',700,'베이커리 1~2개 / 커피 업그레이드 (사후 정산 면제권 1회)'],
+  ['루틴 정착민',1600,'소모품 보급 (사후 정산 면제권 1회)'],
+  ['콘텐츠 개척자',2800,'책·영화 1편 구매 / 완전 무작업 저녁 (잡무 스킵권 1회)'],
+  ['리드 수집가',4300,'휴식·장비 보급 (잡무 스킵권 1회)'],
+  ['제안서 연금술사',6100,'마사지/도수치료 1회 (비상 100XP 프리패스 1주)'],
+  ['입찰 전략가',8300,'주말 반나절 산책·카페 타임 (비상 100XP 프리패스 1주)'],
+  ['파이프라인 건축가',10900,"캠핑·작업 소품 구매 ('안 할 일' 선언권)"],
+  ['불모지 사령관',13900,"반차 + 느긋한 평일 오후 ('안 할 일' 선언권)"],
+  ['HRD 황무지 정복자',17400,'1박 2일 미니 여행 / 시즌 2 오픈']
+];
+
+/* ===== 3. 날짜 (기기 시간대와 무관하게 항상 KST) ===== */
+const DAY = 86400000;
+const pad = n => String(n).padStart(2,'0');
+const kst = () => new Date(Date.now() + 9*3600000);           // getUTC*()가 KST 값
+const keyOf = ms => new Date(ms).toISOString().slice(0,10);
+const todayKey = () => keyOf(kst().getTime());
+const addDays = (key,n) => keyOf(Date.parse(key) + n*DAY);
+const mondayOf = key => addDays(key, -((new Date(key).getUTCDay()+6)%7));
+const settleOpen = () => kst().getUTCHours() < 8;             // 어제 정산은 08:00 전까지
+const label = key => { const d=new Date(key); return `${d.getUTCMonth()+1}/${d.getUTCDate()}(${'일월화수목금토'[d.getUTCDay()]})`; };
+
+/* ===== 4. 상태 ===== */
+const KEY='hrd-rpg-state', META='hrd-rpg-meta', BACKUP='hrd-rpg-backup', DEVICE='hrd-rpg-device';
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+};
+const emptyState = () => ({version:1, startDate:todayKey(), updatedAt:'', days:{}, weeks:{}, claimed:{}});
+const isKey = k => /^\d{4}-\d{2}-\d{2}$/.test(k) && !isNaN(Date.parse(k)) && keyOf(Date.parse(k))===k;
+const isObj = o => !!o && typeof o==='object' && !Array.isArray(o);
+
+/* 불러오기·클라우드 데이터는 알려진 필드와 타입만 받아들입니다 */
+function sanitize(raw){
+  if(!isObj(raw) || raw.version!==1 || !isObj(raw.days) || !isObj(raw.weeks)) return null;
+  const s = emptyState();
+  if(isKey(raw.startDate)) s.startDate = raw.startDate;
+  if(typeof raw.updatedAt==='string') s.updatedAt = raw.updatedAt.slice(0,40);
+  for(const [k,d] of Object.entries(raw.days)){
+    if(!isKey(k) || !isObj(d)) continue;
+    const o={};
+    for(const f of [...DAILY.map(q=>q[0]),'sleep','emergency']) if(d[f]===true) o[f]=true;
+    if(Number.isFinite(d.extra) && d.extra>0) o.extra=Math.min(999,Math.floor(d.extra));
+    if(typeof d.memo==='string' && d.memo) o.memo=d.memo.slice(0,100);
+    s.days[k]=o;
+  }
+  for(const [k,w] of Object.entries(raw.weeks)){
+    if(!isKey(k) || !isObj(w)) continue;
+    const o={};
+    for(const q of [...WEEKLY,...RAIDS]) if(w[q[0]]===true) o[q[0]]=true;
+    s.weeks[k]=o;
+  }
+  if(isObj(raw.claimed)) for(let i=2;i<=10;i++){
+    const c=raw.claimed[i];
+    if(isObj(c) && isKey(c.date)) s.claimed[i]={date:c.date, early:c.early===true};
+  }
+  return s;
+}
+function loadLocal(){
+  const text = store.get(KEY);
+  if(!text) return emptyState();
+  let s=null;
+  try{ s=sanitize(JSON.parse(text)); }catch(e){}
+  if(!s){ store.set(BACKUP+'-corrupt', text); return emptyState(); }  // 깨진 데이터는 버리지 않고 보관
+  return s;
+}
+let state = loadLocal();
+let meta = {userId:null, synced:null, dirty:false};
+try{ Object.assign(meta, JSON.parse(store.get(META)||'{}')); }catch(e){}
+let deviceId = store.get(DEVICE);
+if(!deviceId){ deviceId = Math.random().toString(36).slice(2,10); store.set(DEVICE,deviceId); }
+const saveMeta = () => store.set(META, JSON.stringify(meta));
+let revision = 0;
+const hasData = s => Object.values(s.days).some(d=>Object.keys(d).length) || Object.values(s.weeks).some(w=>Object.keys(w).length) || Object.keys(s.claimed).length>0;
+
+function saveState(){
+  state.updatedAt = new Date().toISOString();
+  revision++;
+  if(!store.set(KEY, JSON.stringify(state))) toast('⚠️ 기기에 저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.');
+  meta.dirty = true; saveMeta();
+  render();
+  schedulePush();
+}
+
+/* ===== 5. XP 계산 (합계는 저장하지 않고 항상 기록에서 계산) ===== */
+const dayXp = d => !d ? 0 : DAILY.reduce((n,[id])=>n+(d[id]?50:0),0) + (d.squat ? (d.extra||0) : 0);
+function weekInfo(monday, s=state){
+  let daily=0, sleep=0;
+  for(let i=0;i<7;i++){ const d=s.days[addDays(monday,i)]; daily+=dayXp(d); if(d&&d.sleep) sleep++; }
+  const w=s.weeks[monday]||{};
+  const quest=[...WEEKLY,...RAIDS].reduce((n,q)=>n+(w[q[0]]?q[2]:0),0);
+  const bonus = sleep>=5 ? 100 : 0;
+  return {daily,quest,bonus,sleep,total:daily+quest+bonus};
+}
+const allWeeks = (s=state) => [...new Set([...Object.keys(s.days).map(mondayOf), ...Object.keys(s.weeks)])].sort().reverse();
+const totalXp = (s=state) => allWeeks(s).reduce((n,m)=>n+weekInfo(m,s).total,0);
+const levelOf = xp => LEVELS.reduce((lv,l,i)=> xp>=l[1] ? i+1 : lv, 1);
+const weekNo = monday => Math.round((Date.parse(monday)-Date.parse(mondayOf(state.startDate)))/(7*DAY))+1;
+const verdict = xp => xp<700 ? ['red','수면 빚 경고'] : xp<=1000 ? ['yellow','생존 방어'] : xp<2000 ? ['green','안정 운영'] : ['amber','풀파밍 주간'];
+
+/* ===== 6. 화면 ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tab='today';
+let view = settleOpen() ? 'yesterday' : 'today';
+let memoDraft = null;   // {key, text}
+let lastClock = todayKey()+settleOpen();
+const activeKey = () => view==='yesterday' && settleOpen() ? addDays(todayKey(),-1) : todayKey();
+const day = key => state.days[key] || {};
+const editDay = key => state.days[key] || (state.days[key]={});
+
+let toastTimer;
+function toast(msg){ $('toast').textContent=msg; clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').textContent='',3000); }
+
+const questBtn = (act,id,name,xp,on,extra='') =>
+  `<button class="quest ${on?'on':''}" data-act="${act}" data-id="${id}" aria-pressed="${!!on}"><span class="box">${on?'✓':''}</span><span class="name">${name} ${extra}</span><span class="xp">${xp}</span></button>`;
+
+function dateSwitch(){
+  if(!settleOpen()) return '';
+  const y=addDays(todayKey(),-1);
+  return `<div class="card notice">🌅 어제 기록은 오늘 <b>08:00</b>까지만 정산할 수 있습니다.</div>
+  <div class="seg"><button data-act="view" data-id="yesterday" class="${view==='yesterday'?'on':''}">어제 정산 ${label(y)}</button>
+  <button data-act="view" data-id="today" class="${view==='today'?'on':''}">오늘 ${label(todayKey())}</button></div>`;
+}
+
+function renderToday(){
+  const key=activeKey(), d=day(key), em=!!d.emergency;
+  const extra=d.extra||0, locked = em || !d.squat;
+  const prev=day(addDays(key,-1)).memo;
+  const memo = memoDraft && memoDraft.key===key ? memoDraft.text : (d.memo||'');
+  const w=weekInfo(mondayOf(key));
+  let h = dateSwitch();
+  h += `<div class="card row between"><div><h3>${label(key)} 획득 ${dayXp(d)} XP</h3><div class="small">최소 생존선 100 XP ${dayXp(d)>=100?'✅ 달성':'· '+(100-dayXp(d))+' XP 남음'}</div></div></div>`;
+  if(prev) h+=`<div class="card"><div class="small">📝 전날 남긴 메모</div>${esc(prev)}</div>`;
+  h += `<div class="card ${em?'emergency':''}"><div class="row between"><div><h3>🚨 비상 100XP 생존 모드</h3><div class="small">23:00 취침 기준 B안</div></div>
+    <button class="switch" role="switch" aria-checked="${em}" aria-label="비상 모드" data-act="emergency"><i></i></button></div></div>`;
+  if(em){
+    h += `<div class="card emergency"><h3>1. 귀가길 어학 1세션 + 걷기 보정 (50 XP)</h3>
+      <div class="seg" style="margin:8px 0 0"><button class="pick ${d.duo?'on':''}" data-act="daily" data-id="duo">듀오링고</button><button class="pick ${d.speak?'on':''}" data-act="daily" data-id="speak">스픽</button></div></div>
+      ${questBtn('daily','squat','<b>2. 집 도착 직후 스쿼트 50개</b><br><span class="small">추가 보너스 Off</span>','50 XP',d.squat)}
+      <div class="card emergency"><h3>3. 메모 1줄 남기고 23:00 전 취침</h3><div class="small">22:45~23:00 마감 · 아래 메모와 취침 체크를 사용하세요</div></div>
+      <div class="small" style="margin-bottom:8px">생존 룰: 23:00 이후 남은 퀘스트는 다음 날 아침에, 정산은 08:00까지.</div>`;
+  }
+  h += `<h2>일간 퀘스트</h2>` + DAILY.map(([id,n])=>questBtn('daily',id,n,'50 XP',d[id])).join('');
+  h += `<div class="card"><div class="row between"><div><h3>스쿼트 추가 보너스</h3><div class="small">${em?'🔒 비상 모드에서는 봉인':d.squat?'50개 초과 1회당 +1 XP':'스쿼트 50개를 먼저 완료하세요'}</div></div><b style="color:var(--amber)">+${d.squat?extra:0} XP</b></div>
+    <div class="row" style="margin-top:8px">${[-10,-1,1,10].map(n=>`<button style="flex:1" data-act="extra" data-id="${n}" ${locked||(n<0&&!extra)?'disabled':''}>${n>0?'+':''}${n}</button>`).join('')}</div></div>`;
+  h += `<h2>취침 & 메모</h2>${questBtn('sleep','sleep','23:00 이전 취침',`이번 주 ${w.sleep}/5`,d.sleep)}
+    <div class="card"><label for="memo" class="small">내일 쓸 HRD/입찰 메모 1줄</label>
+    <input type="text" id="memo" maxlength="100" value="${esc(memo)}" data-key="${key}" placeholder="예: A사 제안서 목차부터">
+    <button class="primary" style="width:100%;margin-top:8px" data-act="memo">메모 저장</button></div>`;
+  return h;
+}
+
+function renderQuests(){
+  const key=activeKey(), m=mondayOf(key), w=state.weeks[m]||{}, info=weekInfo(m), no=weekNo(m), odd=Math.abs(no%2);
+  return dateSwitch() +
+    `<div class="card"><h3>${no}주차 · ${label(m)} ~ ${label(addDays(m,6))}</h3><div class="small">월요일 시작 · 앱을 시작한 주가 1주차</div></div>
+    <h2>주간 퀘스트</h2>${WEEKLY.map(([id,n,xp])=>questBtn('week',id,n,xp+' XP',w[id])).join('')}
+    <h2>격주 레이드</h2>${RAIDS.map(([id,n,xp,p,t])=>questBtn('week',id,n,xp+' XP',w[id],`<br><span class="badge ${p===odd?'amber':''}">${t}${p===odd?' · 이번 주 권장':''}</span>`)).join('')}
+    <h2>23시 취침 주간 보너스</h2><div class="card"><div class="row between"><h3>${info.sleep}/7일 성공</h3><span class="badge ${info.bonus?'green':''}">${info.bonus?'+100 XP 획득':(5-info.sleep)+'일 더 필요'}</span></div>
+    <div class="row" style="margin-top:8px">${[0,1,2,3,4,5,6].map(i=>{const k=addDays(m,i);return `<span class="badge ${day(k).sleep?'green':''}">${'월화수목금토일'[i]}</span>`}).join('')}</div></div>`;
+}
+
+function renderStatus(){
+  const xp=totalXp(), lv=levelOf(xp);
+  return `<h2>레벨 & 보상</h2>` + LEVELS.map(([title,need,reward],i)=>{
+    const n=i+1, c=state.claimed[n], next=LEVELS[i+1]?LEVELS[i+1][1]:need;
+    return `<div class="card level ${n===lv?'current':''} ${n>lv?'locked':''}">
+      <div class="row between"><div class="row"><span class="badge ${n<=lv?'amber':''}">Lv.${n}</span><h3>${title}</h3>${n===lv?'<span class="badge green">현재</span>':''}</div>
+      <span class="small">누적 ${need.toLocaleString()} · 다음 ${next.toLocaleString()}</span></div>
+      <div style="margin:7px 0;font-size:14px">🎁 ${esc(reward)}</div>
+      ${n===1?'':c?`<div class="row between"><span class="badge ${c.early?'yellow':'green'}">${c.early?'선지급 완료':'지급 완료'} · ${label(c.date)}</span><button data-act="unclaim" data-id="${n}">취소</button></div>`
+        :`<button data-act="claim" data-id="${n}">${n>lv?'보상 선지급 완료':'보상 지급 완료'}</button>`}
+    </div>`;
+  }).join('');
+}
+
+function renderLog(){
+  const cur=mondayOf(todayKey()), weeks=[...new Set([cur,...allWeeks()])].sort().reverse();
+  let h=`<h2>주간 결산</h2><div class="small" style="margin-bottom:8px">생존선: 일 100 XP · 주 700 XP</div>`;
+  h+=weeks.map(m=>{
+    const i=weekInfo(m), [color,text]=verdict(i.total);
+    const rows=[0,1,2,3,4,5,6].map(n=>addDays(m,n)).filter(k=>Object.keys(day(k)).length)
+      .map(k=>`<tr><td>${label(k)}</td><td>${dayXp(day(k))} XP</td><td>${day(k).sleep?'🌙':''}</td><td>${esc(day(k).memo||'')}</td></tr>`).join('');
+    return `<div class="card"><div class="row between"><h3>${weekNo(m)}주차 · ${label(m)}~</h3><span class="badge ${color}">${text}${m===cur?' (진행 중)':''}</span></div>
+      <div><b>${i.total.toLocaleString()} XP</b> <span class="small">일간 ${i.daily} · 주간/레이드 ${i.quest} · 취침 보너스 ${i.bonus} (${i.sleep}일)</span></div>
+      ${rows?`<details><summary class="small">일별 보기</summary><table>${rows}</table></details>`:''}</div>`;
+  }).join('');
+  h+=`<h2>백업</h2><div class="card"><div class="row"><button data-act="export">JSON 내보내기</button><button data-act="copy">JSON 복사</button><button data-act="file">파일 불러오기</button></div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <textarea id="paste" rows="3" placeholder="백업 JSON 붙여넣기" style="margin:8px 0"></textarea>
+    <button data-act="paste">붙여넣은 내용 불러오기</button></div>
+    <h2>Supabase 동기화</h2>${syncCard()}
+    <h2>초기화</h2><div class="card"><button class="danger" data-act="reset">데이터 초기화</button></div>`;
+  return h;
+}
+
+const TABS=[['today','🔥','오늘',renderToday],['quests','⚔️','주간/레이드',renderQuests],['status','🏅','레벨 & 보상',renderStatus],['log','📦','결산 & 백업',renderLog]];
+function renderHeader(){
+  const xp=totalXp(), lv=levelOf(xp), [title,need]=LEVELS[lv-1], next=LEVELS[lv];
+  $('hLevel').textContent='Lv.'+lv; $('hTitle').textContent=title;
+  $('hXp').textContent=`누적 ${xp.toLocaleString()} XP`;
+  $('hNext').textContent= next?`Lv.${lv+1}까지 ${(next[1]-xp).toLocaleString()} XP`:'최고 레벨 달성';
+  $('hBar').style.width=(next?Math.min(100,(xp-need)/(next[1]-need)*100):100)+'%';
+}
+function render(){
+  // 입력 중이던 값은 다시 그려도 유지
+  const a=document.activeElement, keep=a&&a.id&&['memo','email','pw','paste'].includes(a.id)?{id:a.id,s:a.selectionStart,e:a.selectionEnd}:null;
+  const saved={}; for(const id of ['email','pw','paste']) if($(id)) saved[id]=$(id).value;
+  renderHeader();
+  $('nav').innerHTML=TABS.map(([id,icon,name])=>`<button data-act="tab" data-id="${id}" class="${tab===id?'on':''}"><b>${icon}</b>${name}</button>`).join('');
+  $('main').innerHTML=TABS.find(t=>t[0]===tab)[3]();
+  for(const id in saved) if($(id)) $(id).value=saved[id];
+  if(keep&&$(keep.id)){ $(keep.id).focus(); try{ $(keep.id).setSelectionRange(keep.s,keep.e); }catch(e){} }
+}
+
+function tick(){
+  const now=kst(), h=now.getUTCHours();
+  const left=sec=>`${pad(Math.floor(sec/3600))}:${pad(Math.floor(sec/60)%60)}:${pad(sec%60)}`;
+  const sec=h*3600+now.getUTCMinutes()*60+now.getUTCSeconds();
+  if(h<8){ $('timerLabel').textContent='🌅 정산 마감'; $('timer').textContent=left(8*3600-sec); }
+  else if(h<23){ $('timerLabel').textContent='🌙 23:00 취침까지'; $('timer').textContent=left(23*3600-sec); }
+  else { $('timerLabel').textContent='😴'; $('timer').textContent='취침 시간'; }
+  const clock=todayKey()+settleOpen();
+  if(clock!==lastClock){ lastClock=clock; view=settleOpen()?'yesterday':'today'; render(); }
+}
+
+/* ===== 7. 모달 ===== */
+function modal(html, buttons){
+  return new Promise(resolve=>{
+    const d=$('dlg');
+    d.innerHTML=html+`<div class="row" style="margin-top:14px;justify-content:flex-end">${buttons.map(([v,t,c])=>`<button class="${c||''}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{ const b=e.target.closest('[data-v]'); if(b){ d.close(); resolve(b.dataset.v); } };
+    d.oncancel=()=>resolve('');
+    d.showModal();
+  });
+}
+const confirmBox = (msg,ok='확인',cls='primary') => modal(`<p>${msg}</p>`,[['','취소'],['ok',ok,cls]]).then(v=>v==='ok');
+
+/* ===== 8. 백업 ===== */
+async function importText(text){
+  let next=null;
+  try{ next=sanitize(JSON.parse(text)); }catch(e){}
+  if(!next) return toast('❌ 올바른 백업 JSON이 아닙니다.');
+  if(!await confirmBox(`현재 기록(${totalXp().toLocaleString()} XP)을 백업 내용(${totalXp(next).toLocaleString()} XP)으로 덮어씁니다.${user?' 클라우드에도 반영됩니다.':''}`,'덮어쓰기','danger')) return;
+  store.set(BACKUP, JSON.stringify(state));
+  state=next; memoDraft=null; saveState(); toast('불러왔습니다.');
+}
+function download(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+  a.download=`${todayKey()}-hrd-survival-backup.json`;
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* ===== 9. Supabase 동기화 ===== */
+let sb=null, user=null, channel=null, pushTimer=null, syncStatus='', ready=false;
+let queue=Promise.resolve();
+const run = job => (queue=queue.then(job).catch(e=>setStatus('⚠️ 동기화 실패: '+(e&&e.message||e)+' (기기에는 저장됨)')));
+function setStatus(s){ syncStatus=s; const el=$('syncStatus'); if(el) el.textContent=s; }
+const stable = v => isObj(v) ? '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}' : JSON.stringify(v);
+const same = (a,b) => stable([a.days,a.weeks,a.claimed,a.startDate])===stable([b.days,b.weeks,b.claimed,b.startDate]);
+const sameTime = (a,b) => !!a && !!b && Date.parse(a)===Date.parse(b);
+
+function syncCard(){
+  if(!sb) return `<div class="card small">로컬 전용 모드입니다. 모든 기능이 이 기기에 저장됩니다.<br>동기화를 켜려면 index.html 상단의 SUPABASE_URL, SUPABASE_ANON_KEY를 입력하세요. (이미 입력했다면 인터넷 연결을 확인하세요.)</div>`;
+  if(user) return `<div class="card"><div>${esc(user.email||'')}</div><div class="small" id="syncStatus">${esc(syncStatus)}</div>
+    <div class="row" style="margin-top:8px"><button data-act="sync">지금 동기화</button><button data-act="logout">로그아웃</button></div></div>`;
+  return `<div class="card"><input type="email" id="email" placeholder="이메일" autocomplete="username">
+    <input type="password" id="pw" placeholder="비밀번호 (6자 이상)" autocomplete="current-password" style="margin:8px 0">
+    <div class="row"><button class="primary" data-act="login">로그인</button><button data-act="signup">가입</button></div>
+    <div class="small" id="syncStatus">${esc(syncStatus)}</div></div>`;
+}
+
+function adopt(remote, at){
+  state=remote; memoDraft=null; revision++;
+  store.set(KEY, JSON.stringify(state));
+  Object.assign(meta,{userId:user.id, synced:at, dirty:false}); saveMeta();
+  render(); setStatus('✅ 클라우드에서 받아왔습니다.');
+}
+async function fetchRow(){
+  const {data,error}=await sb.from('rpg_state').select('state_json,updated_at').eq('user_id',user.id).maybeSingle();
+  if(error) throw error;
+  return data;
+}
+/* expected: 마지막으로 본 서버 시각. 그 사이 다른 기기가 바꿨으면 덮어쓰지 않습니다 */
+async function write(expected){
+  const rev=revision;
+  const row={user_id:user.id, state_json:{...state, device:deviceId}, updated_at:new Date().toISOString()};
+  const table=sb.from('rpg_state');
+  const req = expected
+    ? table.update({state_json:row.state_json, updated_at:row.updated_at}).eq('user_id',user.id).eq('updated_at',expected)
+    : table.upsert(row);
+  const {data,error}=await req.select('updated_at');
+  if(error) throw error;
+  if(!data || !data.length) return false;
+  Object.assign(meta,{userId:user.id, synced:data[0].updated_at, dirty: revision!==rev}); saveMeta();
+  setStatus('✅ 동기화됨 '+new Date().toLocaleTimeString('ko-KR'));
+  if(meta.dirty) schedulePush();
+  return true;
+}
+/* 서버와 기기를 비교해 올릴지 받을지 결정 */
+async function reconcile(){
+  if(!user) return;
+  ready=false;
+  const uid=user.id, row=await fetchRow();
+  if(!user || user.id!==uid) return;
+  const mine = meta.userId===uid;
+  if(!row){ await write(null); }
+  else{
+    const remote=sanitize(row.state_json);
+    if(!remote) throw new Error('클라우드 데이터 형식을 읽을 수 없어 덮어쓰지 않았습니다.');
+    if(same(remote,state)){ Object.assign(meta,{userId:uid,synced:row.updated_at,dirty:false}); saveMeta(); setStatus('✅ 최신 상태입니다.'); }
+    else if(mine && meta.dirty && sameTime(row.updated_at, meta.synced)){ if(!await write(row.updated_at)) return reconcile(); }
+    else if((mine && !meta.dirty) || !hasData(state)){ adopt(remote,row.updated_at); }
+    else if(!hasData(remote) && !meta.userId){ if(!await write(row.updated_at)) return reconcile(); }
+    else{
+      const info=s=>`${totalXp(s).toLocaleString()} XP · ${s.updatedAt?new Date(s.updatedAt).toLocaleString('ko-KR'):'저장 기록 없음'}`;
+      const pick=await modal(`<h3>기록이 서로 다릅니다</h3><p class="small">한쪽을 선택하면 다른 쪽을 덮어씁니다. 버려지는 쪽은 이 기기에 백업합니다.</p>
+        <p>☁️ 클라우드: ${info(remote)}</p><p>📱 이 기기: ${info(state)}</p>`,
+        [['','나중에'],['local','이 기기 사용'],['remote','클라우드 사용','primary']]);
+      if(pick==='remote'){ store.set(BACKUP,JSON.stringify(state)); adopt(remote,row.updated_at); }
+      else if(pick==='local'){ store.set(BACKUP,JSON.stringify(remote)); if(!await write(row.updated_at)) return reconcile(); }
+      else { setStatus('⏸ 동기화 보류 중. "지금 동기화"를 눌러 선택하세요.'); return; }
+    }
+  }
+  ready=true;
+}
+function schedulePush(){
+  if(!user) return;
+  clearTimeout(pushTimer);
+  pushTimer=setTimeout(()=>run(async()=>{
+    if(!user || !ready || !meta.dirty) return;
+    if(!meta.synced || !await write(meta.synced)) await reconcile();
+  }),500);
+}
+function onRemote(payload){
+  run(async()=>{
+    const row=payload.new;
+    if(!user || !ready || !row || sameTime(row.updated_at,meta.synced)) return;
+    if(row.state_json && row.state_json.device===deviceId) return;   // 내가 보낸 변경
+    if(meta.dirty) return reconcile();
+    const remote=sanitize(row.state_json);
+    if(remote) adopt(remote,row.updated_at);
+  });
+}
+function setUser(next){
+  if((next&&next.id)===(user&&user.id)) return;
+  user=next; ready=false; setStatus('');
+  if(channel){ sb.removeChannel(channel); channel=null; }
+  if(user){
+    channel=sb.channel('rpg_state_'+user.id)
+      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'rpg_state',filter:'user_id=eq.'+user.id},onRemote)
+      .subscribe(s=>{ if(s==='SUBSCRIBED') run(reconcile); });
+    run(reconcile);
+  }
+  render();
+}
+function initSupabase(){
+  if(!window.supabase || !/^https?:\/\//.test(SUPABASE_URL) || SUPABASE_ANON_KEY.startsWith('YOUR_')) return;
+  try{ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); }catch(e){ return; }
+  sb.auth.onAuthStateChange((_e,session)=>setTimeout(()=>setUser(session?session.user:null),0));
+}
+async function auth(kind){
+  const email=$('email').value.trim(), password=$('pw').value;
+  if(!email||!password) return toast('이메일과 비밀번호를 입력하세요.');
+  const {data,error}= kind==='signup' ? await sb.auth.signUp({email,password}) : await sb.auth.signInWithPassword({email,password});
+  if(error) return setStatus('❌ '+error.message);
+  if(kind==='signup' && !data.session) setStatus('확인 메일의 링크를 누른 뒤 로그인하세요.');
+}
+
+/* ===== 10. 이벤트 ===== */
+const actions={
+  tab:id=>{ tab=id; render(); scrollTo(0,0); },
+  view:id=>{ view=id; render(); },
+  daily:id=>{ const d=editDay(activeKey()); d[id]?delete d[id]:d[id]=true; saveState(); },
+  sleep:()=>actions.daily('sleep'),
+  emergency:()=>actions.daily('emergency'),
+  extra:n=>{ const d=editDay(activeKey()); if(d.emergency||!d.squat) return; const v=Math.max(0,Math.min(999,(d.extra||0)+Number(n))); v?d.extra=v:delete d.extra; saveState(); },
+  week:id=>{ const m=mondayOf(activeKey()), w=state.weeks[m]||(state.weeks[m]={}); w[id]?delete w[id]:w[id]=true; saveState(); },
+  memo:()=>{ const el=$('memo'), key=el.dataset.key, v=el.value.trim();
+    if(key!==activeKey()) return;
+    const d=editDay(key); v?d.memo=v:delete d.memo; memoDraft=null; el.blur(); saveState(); toast('메모를 저장했습니다.'); },
+  claim:async n=>{ const early=Number(n)>levelOf(totalXp());
+    if(!await confirmBox(`Lv.${n} 보상을 ${early?'<b>선지급</b>':'지급'} 완료로 표시할까요?`)) return;
+    state.claimed[n]={date:todayKey(),early}; saveState(); },
+  unclaim:async n=>{ if(!await confirmBox(`Lv.${n} 지급 표시를 취소할까요?`)) return; delete state.claimed[n]; saveState(); },
+  export:download,
+  copy:async()=>{ const t=JSON.stringify(state);
+    try{ await navigator.clipboard.writeText(t); toast('복사했습니다.'); }
+    catch(e){ const el=$('paste'); el.value=t; el.select(); toast('자동 복사 실패: 선택된 내용을 직접 복사하세요.'); } },
+  file:()=>$('file').click(),
+  paste:()=>importText($('paste').value),
+  reset:async()=>{ const v=await modal(`<h3>데이터 초기화</h3><p>모든 XP·기록·보상 표시가 삭제됩니다.${user?' <b>클라우드 기록도 함께 초기화</b>됩니다.':''}</p>`,
+      [['','취소'],['backup','백업 파일 받기'],['ok','초기화','danger']]);
+    if(v==='backup'){ download(); return actions.reset(); }
+    if(v!=='ok') return;
+    store.set(BACKUP,JSON.stringify(state)); state=emptyState(); memoDraft=null; saveState(); toast('초기화했습니다.'); },
+  login:()=>auth('login'), signup:()=>auth('signup'),
+  logout:()=>sb.auth.signOut({scope:'local'}),
+  sync:()=>run(reconcile)
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(!b||b.disabled) return;
+  // 08:00이 지나 잠긴 화면에서 누른 경우 오늘 기록으로 넘어가지 않게 다시 그립니다
+  if(todayKey()+settleOpen()!==lastClock){ tick(); return toast('날짜 또는 마감이 바뀌었습니다. 다시 눌러주세요.'); }
+  actions[b.dataset.act](b.dataset.id);
+});
+document.addEventListener('input',e=>{ if(e.target.id==='memo') memoDraft={key:e.target.dataset.key,text:e.target.value}; });
+document.addEventListener('keydown',e=>{ if(e.target.id==='memo'&&e.key==='Enter'&&!e.isComposing) actions.memo(); });
+document.addEventListener('change',e=>{ if(e.target.id==='file'&&e.target.files[0]) e.target.files[0].text().then(importText); });
+addEventListener('storage',e=>{ if(e.key===KEY){ state=loadLocal(); try{ Object.assign(meta,JSON.parse(store.get(META))); }catch(_){} render(); } });
+addEventListener('online',()=>{ if(user) run(reconcile); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ tick(); if(user&&!$('dlg').open) run(reconcile); } });
+
+if(!store.get(KEY)) store.set(KEY,JSON.stringify(state));   // 시작 주(1주차) 고정
+render(); tick(); setInterval(tick,1000);
+initSupabase();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
